@@ -551,7 +551,7 @@ mi{cursor: pointer;font-weight:600;color:var(--couleur3);}
 ul.twibuttons i.cp {font-size: 1.3em;}
 .twitter .newtwi {border-top: 1px solid var(--transp3);color: var(--co2);font-size: 1.1em;display: grid;place-items: center;cursor: pointer;}
 .twiimages {display: flex;flex-wrap: wrap;gap: 10px;background:transparent;}
-.twiimages > * {width: 30%;max-height: 320px;object-fit: cover; border-radius: 5px; flex-grow: 1;}
+.twiimages > * {width: 30%;max-height: 400px;object-fit: cover; border-radius: 5px; flex-grow: 1;}
 .newtwitter .instabuttons {display:flex;}
 .newtwitter .instabuttons > i{flex-grow:1;}
 .newtwitter .notprofile{align-items: center;}
