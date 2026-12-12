@@ -1,0 +1,102 @@
+.two-col {
+    display: grid;
+    grid-template-columns: .3fr .7fr;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+#bookmark-list a {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    padding: 0 10px;
+    margin: 10px 0;
+    width: 100%;
+}
+
+#bookmark-list div {
+    display: flex;
+    background: var(--neutralDark);
+    border-radius: 5px;
+    margin-top: 15px;
+}
+#bookmark-list input[type="checkbox"] {
+    display: none;
+}
+#bookmark-list input[type="checkbox"] + div label {
+    width: 60px;
+    height: 20px;
+    border-radius: 20px;
+    position: relative;
+    margin: auto 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+x-bookmark-list input[type="checkbox"] + div label::before {
+    font-size: 11px;
+    color: #fff;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    margin: 0 5px;
+}
+x-bookmark-list input[type="checkbox"] + div label::after {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 18px;
+    background-color: #fff;
+    position: absolute;
+    top: 2px;
+}
+#bookmark-list input[type="checkbox"]:checked + div {
+    opacity: 0.30;
+}
+#bookmark-list input[type="checkbox"]:checked + div label {
+    background-color: #719E3B;
+}
+x-bookmark-list input[type="checkbox"]:checked + div label::before {
+    content: 'fait';
+    justify-content: flex-end;
+}
+x-bookmark-list input[type="checkbox"]:checked + div label::after {
+    left: 2px;
+}
+x-bookmark-list input[type="checkbox"]:not(:checked) + div label {
+    background-color: #CB3F3F;
+}
+x-bookmark-list input[type="checkbox"]:not(:checked) + div label::before {
+    content: 'à faire';
+    justify-content: flex-start;
+}
+x-bookmark-list input[type="checkbox"]:not(:checked) + div label::after {
+    right: 2px;
+}
+x-bookmark-list button {
+
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        translate: -1em 0;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+    to {
+        opacity: 0;
+        translate: 1em 0;
+    }
+}
