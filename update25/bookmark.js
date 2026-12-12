@@ -40,10 +40,10 @@ class BookmarkButton extends HTMLElement {
 
     if (bookmarks.favorite(window.location.pathname)) {
       button.setAttribute("command", "removeFavorite");
-      button.innerHTML = "<i class="cp cp-minus"></i> Retirer la page";
+      button.innerHTML = `<i class="cp cp-minus"></i> Retirer la page`;
     } else {
       button.setAttribute("command", "addFavorite");
-      button.innerHTML = "<i class="cp cp-pin"></i> Épingler la page";
+      button.innerHTML = `<i class="cp cp-pin"></i> Épingler la page`;
     }
   }
 }
