@@ -230,7 +230,6 @@ function AddActivity(button) {
     if (existing.exists) {
       button.textContent = "Déjà recensé";
       completed = true;
-      alert("Votre compte est déjà recensé.");
       return;
     }
 
@@ -252,7 +251,6 @@ function AddActivity(button) {
       if (result.exists) {
         button.textContent = "Page recensée";
         completed = true;
-        alert("Page ajoutée au recensement.");
         return;
       }
     }
