@@ -1,4 +1,5 @@
-#bookmarks{margin:10px 0;}
+#bookmarks{margin:10px 0;flex-grow: 1;}
+#bookmark-list {max-height: 400px;overflow: auto;}
 #bookmark-list a {
     display: -webkit-box;
     -webkit-box-orient: vertical;
