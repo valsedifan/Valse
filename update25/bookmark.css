@@ -71,7 +71,14 @@ x-bookmark-list input[type="checkbox"]:not(:checked) + div label::before {
 x-bookmark-list input[type="checkbox"]:not(:checked) + div label::after {
     right: 2px;
 }
+
 x-bookmark-list button {color: #bf465c;background: transparent; opacity: 0;transition: opacity .3s ease-in-out;}
+
+.bookmark_btns {display:flex; gap:10px; margin: 10px 0;}
+button#bookmark-button{--color: var(--couleur1);--color-transp: var(--couleur1-transp);}
+.bookmark_btns button:not(#bookmark-button){--color: var(--couleur3);--color-transp: var(--couleur3-transp);}
+.bookmark_btns button{font-size:.9em; border-left:3px solid var(--color); padding:2px 6px; transition:background-color .9s;}
+.bookmark_btns button:hover{background-color:var(--color-transp);}
 
 @keyframes fadeIn {
     from {
