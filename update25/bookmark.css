@@ -1,26 +1,28 @@
 .two-col {
     display: grid;
-    grid-template-columns: .3fr .7fr;
+    grid-template-columns: 3fr 7fr;
     gap: 10px;
     padding: 10px 0;
 }
-
 #bookmark-list a {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
-    padding: 0 10px;
+    padding-right: 10px;
     margin: 10px 0;
     width: 100%;
+    font-size: .9em;
+    text-transform:lowercase;
 }
 
 #bookmark-list div {
     display: flex;
-    background: var(--neutralDark);
-    border-radius: 5px;
-    margin-top: 15px;
+    border-bottom: var(--border);
+    padding: 0;
 }
+
+#bookmark-list div:hover button{opacity:1;}
 #bookmark-list input[type="checkbox"] {
     display: none;
 }
@@ -55,7 +57,7 @@ x-bookmark-list input[type="checkbox"] + div label::after {
     opacity: 0.30;
 }
 #bookmark-list input[type="checkbox"]:checked + div label {
-    background-color: #719E3B;
+    background-color: var(--couleur1);
 }
 x-bookmark-list input[type="checkbox"]:checked + div label::before {
     content: 'fait';
@@ -65,7 +67,7 @@ x-bookmark-list input[type="checkbox"]:checked + div label::after {
     left: 2px;
 }
 x-bookmark-list input[type="checkbox"]:not(:checked) + div label {
-    background-color: #CB3F3F;
+    background-color: var(--couleur2);
 }
 x-bookmark-list input[type="checkbox"]:not(:checked) + div label::before {
     content: 'à faire';
@@ -74,9 +76,7 @@ x-bookmark-list input[type="checkbox"]:not(:checked) + div label::before {
 x-bookmark-list input[type="checkbox"]:not(:checked) + div label::after {
     right: 2px;
 }
-x-bookmark-list button {
-
-}
+x-bookmark-list button {color: #bf465c;background: transparent; opacity: 0;transition: opacity .3s ease-in-out;}
 
 @keyframes fadeIn {
     from {
