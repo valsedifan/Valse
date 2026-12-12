@@ -48,10 +48,130 @@ class BookmarkButton extends HTMLElement {
   }
 }
 
-customElements.define("x-bookmark-button", BookmarkButton);
+class BookmarkList extends HTMLElement {
+  static observedAttributes = ["data-time"];
+
+  connectedCallback() {
+    this.innerHTML = '<div id="bookmark-list"></div>';
+    this.attributeChangedCallback();
+
+    this.querySelector("#bookmark-list").addEventListener("command", event => {
+      const { page, title, command } = event.detail;
+      const bookmarks = new Bookmarks();
+
+      if (command === "addFavorite") bookmarks.add(page, title);
+      if (command === "removeFavorite") bookmarks.remove(page);
+
+      this.render();
+      this.refreshBookmarkButtons();
+    });
+  }
+
+  attributeChangedCallback() {
+    if (this.isConnected) this.render();
+  }
+
+  render() {
+    const list = this.querySelector("#bookmark-list");
+    if (!list) return;
+
+    const bookmarks = new Bookmarks().list();
+    list.replaceChildren();
+
+    Object.keys(bookmarks).forEach((page, index) => {
+      const item = bookmarks[page];
+      const checkbox = document.createElement("input");
+      checkbox.id = `bookmark-check-${index}`;
+      checkbox.className = "hidden";
+      checkbox.type = "checkbox";
+      checkbox.value = page;
+      checkbox.checked = Boolean(item.status);
+      checkbox.addEventListener("change", () => {
+        new Bookmarks().update(page, checkbox.checked);
+        this.refreshBookmarkButtons();
+      });
+
+      const row = document.createElement("div");
+      const link = document.createElement("a");
+      link.href = page;
+      link.textContent = item.title;
+
+      const label = document.createElement("label");
+      label.htmlFor = checkbox.id;
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.value = page;
+      removeButton.textContent = "×";
+      removeButton.addEventListener("click", () => {
+        list.dispatchEvent(new CustomEvent("command", {
+          detail: { page, src: removeButton, command: "removeFavorite" }
+        }));
+      });
+
+      row.append(link, label, removeButton);
+      list.append(checkbox, row);
+    });
+  }
+
+  refreshBookmarkButtons() {
+    document
+      .querySelectorAll('x-bookmark-button:not([action="AddActivity"])')
+      .forEach(button => {
+        button.setAttribute("data-time", String(Date.now()));
+      });
+  }
+}
+
+class Bookmarks {
+  constructor() {
+    const userId = window._userdata && window._userdata.user_id;
+    this.key = "bookmarks-" + (userId || "guest");
+  }
+
+  list() {
+    return String.load(this.key);
+  }
+
+  favorite(page) {
+    return Object.prototype.hasOwnProperty.call(this.list(), page);
+  }
+
+  add(page, title) {
+    const bookmarks = this.list();
+    bookmarks[page] = { title, status: false };
+    String.save(this.key, bookmarks);
+  }
+
+  update(page, status) {
+    const bookmarks = this.list();
+    if (!bookmarks[page]) return;
+    bookmarks[page].status = status;
+    String.save(this.key, bookmarks);
+  }
+
+  remove(page) {
+    const bookmarks = this.list();
+    delete bookmarks[page];
+    String.save(this.key, bookmarks);
+  }
+}
+
+String.load = (key, fallback = {}) => {
+  const value = window.localStorage.getItem(key);
+  return value === null ? fallback : JSON.parse(value);
+};
+
+String.save = (key, value) => {
+  window.localStorage.setItem(key, JSON.stringify(value));
+};
+
+String.remove = key => {
+  window.localStorage.removeItem(key);
+};
 
 const ADD_ACTIVITY_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbyX-y2bmQXdjmLHBmru6b3e2GsxdSRtlszD6dXN-dcuY8gJmHRzl4g6xdNEyA_9WVaYjA/exec";
+  "https://script.google.com/macros/s/AKfycbzRozO4kESh6m2WbixMZyhfAIZ-1_Ufz_VSLWgqzdmFWcFbHhT_53bU8OdHsrAwEcnjgg/exec";
 
 function checkActivityUser(userId) {
   return new Promise((resolve, reject) => {
@@ -99,11 +219,6 @@ function AddActivity(button) {
   const userId = String(user.user_id || "").trim();
   const username = String(user.username || "").trim();
 
-  if (!userId || userId === "0" || !username) {
-    alert("Connectez-vous avant d’utiliser ce bouton.");
-    return;
-  }
-
   const originalLabel = button.textContent;
   let completed = false;
   button.disabled = true;
@@ -126,7 +241,7 @@ function AddActivity(button) {
       body: JSON.stringify({
         UserId: userId,
         Username: username,
-        URL: window.location.href
+        Preuve: window.location.href
       })
     });
 
@@ -151,3 +266,6 @@ function AddActivity(button) {
     button.disabled = completed;
   });
 }
+
+customElements.define("x-bookmark-list", BookmarkList);
+customElements.define("x-bookmark-button", BookmarkButton);
