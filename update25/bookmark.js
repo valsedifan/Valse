@@ -4,7 +4,7 @@ class BookmarkButton extends HTMLElement {
   connectedCallback() {
     if (this.getAttribute("action") === "AddActivity") {
       this.innerHTML =
-        '<button type="button">Utiliser la page pour le recensement</button>';
+        '<button type="button">Se recenser</button>';
       this.querySelector("button").addEventListener("click", event => {
         AddActivity(event.currentTarget);
       });
@@ -40,10 +40,10 @@ class BookmarkButton extends HTMLElement {
 
     if (bookmarks.favorite(window.location.pathname)) {
       button.setAttribute("command", "removeFavorite");
-      button.innerHTML = "Retirer la page des favoris";
+      button.innerHTML = "Retirer la page";
     } else {
       button.setAttribute("command", "addFavorite");
-      button.innerHTML = "Ajouter la page aux favoris";
+      button.innerHTML = "Épingler la page";
     }
   }
 }
