@@ -4,7 +4,7 @@ class BookmarkButton extends HTMLElement {
   connectedCallback() {
     if (this.getAttribute("action") === "AddActivity") {
       this.innerHTML =
-        '<button type="button">Se recenser</button>';
+        '<button type="button">Se recenser avec cette page</button>';
       this.querySelector("button").addEventListener("click", event => {
         AddActivity(event.currentTarget);
       });
