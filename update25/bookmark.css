@@ -14,9 +14,11 @@
 
 #bookmark-list div {
     display: flex;
-    border-bottom: var(--border);
+    border-bottom: 1px solid var(--transp11);
     padding: 0 10px;
 }
+
+#bookmark-list div:last-of-type{border:none;}
 
 #bookmark-list div:hover button{opacity:1;}
 #bookmark-list input[type="checkbox"] {
@@ -49,7 +51,7 @@ x-bookmark-list input[type="checkbox"] + div label::after {
     position: absolute;
     top: 2px;
 }
-#bookmark-list input[type="checkbox"]:checked + div {
+#bookmark-list input[type="checkbox"]:checked + div > * {
     opacity: 0.6;
 }
 #bookmark-list input[type="checkbox"]:checked + div label {
