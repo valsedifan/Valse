@@ -155,6 +155,7 @@ button.fa_like_others:hover .fa_like_tooltip{display:block;}
   .sticky_post{grid-template-columns:1fr;}
   .sticky_post .post_reactions {display:none;}
   #blog_comments{background:var(--transp1); backdrop-filter:blur(5px); border-radius:var(--rad); padding: calc(var(--gap-l) * 4) calc(var(--gap-l) * 7) ;border: 1px solid var(--transp11);}
+  #blog_comments:empty{display: none;}
   .comment{display: grid;grid-template-columns: 70px 1fr 70px;}
   .post_message, .post_profile, .post_avatar_container{background:transparent; padding:0;backdrop-filter:none;border: none;}
   .post_details > *:not([class$="liked"]){background:var(--transp1);}
