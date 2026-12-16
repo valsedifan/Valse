@@ -195,6 +195,7 @@ button.fa_like_others:hover .fa_like_tooltip{display:block;}
     align-items: center;
     justify-items: center;
     background: var(--transp2);
+    border: 1px solid var(--transp11);
     }
 .conv_start > img{position:absolute;width:55%; filter:grayscale(1);}
 .conv_start img:first-of-type{left:0;mask:linear-gradient(to right, black, transparent);}
